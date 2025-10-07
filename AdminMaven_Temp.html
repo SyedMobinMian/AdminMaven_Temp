@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetFlow Pro - Family Budget Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="AdminMaven_Temp.css">
+</head>
+<body data-theme="light">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-chart-pie"></i>
+                <span>BudgetFlow Pro</span>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <div class="balance-info">
+                <div class="balance-item">
+                    <span class="balance-label">Total Balance</span>
+                    <span class="balance-value income" id="totalBalance">$12,450.00</span>
+                </div>
+                <div class="balance-item">
+                    <span class="balance-label">Today's Expense</span>
+                    <span class="balance-value expense" id="todayExpense">$125.50</span>
+                </div>
+            </div>
+            <div class="user-selector" id="userSelector">
+                <img src="https://picsum.photos/seed/user1/30/30.jpg" alt="User" class="user-avatar">
+                <span class="user-name">John Doe</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="profile-dropdown">
+                <img src="https://picsum.photos/seed/profile123/40/40.jpg" alt="Profile" class="profile-img" id="profileImg">
+                <div class="dropdown-menu" id="profileDropdown">
+                    <div class="dropdown-item" id="profileEdit">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Edit Profile</span>
+                    </div>
+                    <div class="dropdown-item" id="manageUsers">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Users</span>
+                    </div>
+                    <div class="dropdown-item" id="groceryMaster">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Grocery Master</span>
+                    </div>
+                    <div class="dropdown-item" id="accountSettings">
+                        <i class="fas fa-cog"></i>
+                        <span>Account Settings</span>
+                    </div>
+                    <div class="dropdown-item" id="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </div>
+                    <div class="dropdown-item" id="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & Support</span>
+                    </div>
+                    <div class="dropdown-item" id="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-menu">
+                <div class="menu-item">
+                    <a href="#" class="menu-link active">
+                        <i class="fas fa-home menu-icon"></i>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                    <div class="sidebar-tooltip">Dashboard</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-wallet menu-icon"></i>
+                        <span class="menu-text">Accounts</span>
+                    </a>
+                    <div class="sidebar-tooltip">Accounts</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-exchange-alt menu-icon"></i>
+                        <span class="menu-text">Transactions</span>
+                    </a>
+                    <div class="sidebar-tooltip">Transactions</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link" id="categoriesToggle">
+                        <i class="fas fa-tags menu-icon"></i>
+                        <span class="menu-text">Categories</span>
+                        <i class="fas fa-chevron-right menu-arrow"></i>
+                    </a>
+                    <div class="sidebar-tooltip">Categories</div>
+                    <div class="submenu">
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-bolt menu-icon"></i>
+                            <span class="menu-text">Bills</span>
+                        </a>
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-car menu-icon"></i>
+                            <span class="menu-text">Transport</span>
+                        </a>
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-home menu-icon"></i>
+                            <span class="menu-text">Household</span>
+                        </a>
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-shopping-basket menu-icon"></i>
+                            <span class="menu-text">Groceries</span>
+                        </a>
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-film menu-icon"></i>
+                            <span class="menu-text">Entertainment</span>
+                        </a>
+                        <a href="#" class="menu-link">
+                            <i class="fas fa-users menu-icon"></i>
+                            <span class="menu-text">Events</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link" id="groceryListLink">
+                        <i class="fas fa-shopping-basket menu-icon"></i>
+                        <span class="menu-text">Grocery List</span>
+                    </a>
+                    <div class="sidebar-tooltip">Grocery List</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-piggy-bank menu-icon"></i>
+                        <span class="menu-text">Savings Goals</span>
+                    </a>
+                    <div class="sidebar-tooltip">Savings Goals</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-chart-line menu-icon"></i>
+                        <span class="menu-text">Reports</span>
+                    </a>
+                    <div class="sidebar-tooltip">Reports</div>
+                </div>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="menu-item">
+                    <a href="#" class="menu-link" id="settingsBtn">
+                        <i class="fas fa-cog menu-icon"></i>
+                        <span class="menu-text">Settings</span>
+                    </a>
+                    <div class="sidebar-tooltip">Settings</div>
+                </div>
+                <div class="menu-item">
+                    <a href="#" class="menu-link" id="themeToggle">
+                        <i class="fas fa-moon menu-icon"></i>
+                        <span class="menu-text">Dark Mode</span>
+                    </a>
+                    <div class="sidebar-tooltip">Dark Mode</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Family Budget Dashboard</h1>
+            <p class="dashboard-subtitle">Manage your family finances efficiently</p>
+        </div>
+
+        <!-- Money Accounts -->
+        <div class="accounts-container">
+            <div class="account-card">
+                <div class="account-header">
+                    <span class="account-name">Main Bank</span>
+                    <div class="account-icon bank">
+                        <i class="fas fa-university"></i>
+                    </div>
+                </div>
+                <div class="account-balance">$8,500.00</div>
+                <div class="account-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+2.5% this month</span>
+                </div>
+            </div>
+            <div class="account-card">
+                <div class="account-header">
+                    <span class="account-name">Other Bank</span>
+                    <div class="account-icon other">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                </div>
+                <div class="account-balance">$2,950.00</div>
+                <div class="account-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+1.2% this month</span>
+                </div>
+            </div>
+            <div class="account-card">
+                <div class="account-header">
+                    <span class="account-name">Cash at Home</span>
+                    <div class="account-icon cash">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                </div>
+                <div class="account-balance">$1,000.00</div>
+                <div class="account-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>-5% this month</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Monthly Income</span>
+                    <div class="stat-icon income">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                </div>
+                <div class="stat-value">$7,080.00</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>12% from last month</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Monthly Expenses</span>
+                    <div class="stat-icon expense">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+                <div class="stat-value">$3,240.00</div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>8% from last month</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Savings</span>
+                    <div class="stat-icon savings">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                </div>
+                <div class="stat-value">$12,450.00</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>15% from last month</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Budget Used</span>
+                    <div class="stat-icon budget">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                </div>
+                <div class="stat-value">45%</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>5% less than planned</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Groceries List -->
+        <div class="groceries-container">
+            <div class="groceries-header">
+                <h3 class="groceries-title">Monthly Groceries List</h3>
+                <div class="groceries-actions">
+                    <button class="grocery-btn secondary" id="createPurchaseListBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Create Purchase List</span>
+                    </button>
+                    <button class="grocery-btn primary" id="sendWhatsAppBtn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Send to WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+            <div class="grocery-list" id="groceryList">
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Rice</span>
+                    </div>
+                    <span class="grocery-qty">5 kg</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Milk</span>
+                    </div>
+                    <span class="grocery-qty">30 packets</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Cooking Oil</span>
+                    </div>
+                    <span class="grocery-qty">3 liters</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Sugar</span>
+                    </div>
+                    <span class="grocery-qty">2 kg</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Flour</span>
+                    </div>
+                    <span class="grocery-qty">4 kg</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Tea</span>
+                    </div>
+                    <span class="grocery-qty">500g</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Coffee</span>
+                    </div>
+                    <span class="grocery-qty">200g</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Bread</span>
+                    </div>
+                    <span class="grocery-qty">30 pieces</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Eggs</span>
+                    </div>
+                    <span class="grocery-qty">60 pieces</span>
+                </div>
+                <div class="grocery-item">
+                    <div class="grocery-info">
+                        <input type="checkbox" class="grocery-checkbox">
+                        <span class="grocery-name">Vegetables</span>
+                    </div>
+                    <span class="grocery-qty">Monthly</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="transactions-container">
+            <div class="transactions-header">
+                <h3 class="transactions-title">Recent Transactions</h3>
+                <button class="add-transaction-btn" id="addTransactionBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Transaction</span>
+                </button>
+            </div>
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                    <!-- Transaction rows will be generated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Quick Add Button -->
+    <button class="quick-add-btn" id="quickAddBtn">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-left">
+            <span>&copy; 2023 BudgetFlow Pro. All rights reserved.</span>
+        </div>
+        <div class="footer-right">
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Contact Us</a>
+        </div>
+    </footer>
+
+    <!-- Add Transaction Modal -->
+    <div class="modal" id="addTransactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Transaction</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label class="form-label" for="transactionDate">Date</label>
+                        <input type="date" class="form-input" id="transactionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="transactionDescription">Description</label>
+                        <input type="text" class="form-input" id="transactionDescription" placeholder="Enter description" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="transactionCategory">Category</label>
+                        <select class="form-select" id="transactionCategory" required>
+                            <option value="">Select category</option>
+                            <optgroup label="Bills">
+                                <option value="electricity">Electricity</option>
+                                <option value="gas">Gas</option>
+                                <option value="water">Water</option>
+                                <option value="wifi">Wi-Fi</option>
+                                <option value="mobile">Mobile (4)</option>
+                                <option value="tax">Tax</option>
+                            </optgroup>
+                            <optgroup label="Transport">
+                                <option value="bike1">Bike 1</option>
+                                <option value="bike2">Bike 2</option>
+                                <option value="fuel">Fuel</option>
+                                <option value="maintenance">Vehicle Maintenance</option>
+                            </optgroup>
+                            <optgroup label="Household">
+                                <option value="kitchen">Kitchen</option>
+                                <option value="plumber">Plumber</option>
+                                <option value="electrician">Electrician</option>
+                                <option value="paint">Paint</option>
+                                <option value="repair">Repair</option>
+                                <option value="milk">Milk</option>
+                            </optgroup>
+                            <optgroup label="Groceries">
+                                <option value="groceries">Monthly Groceries</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                            </optgroup>
+                            <optgroup label="Entertainment">
+                                <option value="movies">Movies</option>
+                                <option value="dining">Dining Out</option>
+                                <option value="games">Games</option>
+                            </optgroup>
+                            <optgroup label="Events">
+                                <option value="guest">Guest Visit</option>
+                                <option value="function">Function</option>
+                                <option value="festival">Festival</option>
+                                <option value="party">Party</option>
+                            </optgroup>
+                            <optgroup label="Income">
+                                <option value="salary">Salary</option>
+                                <option value="investment">Investment</option>
+                                <option value="other-income">Other Income</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="transactionAccount">Account</label>
+                        <select class="form-select" id="transactionAccount" required>
+                            <option value="main-bank">Main Bank</option>
+                            <option value="other-bank">Other Bank</option>
+                            <option value="cash">Cash at Home</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <div class="form-radio-group">
+                            <label class="form-radio-label">
+                                <input type="radio" name="transactionType" value="income" required>
+                                <span>Income</span>
+                            </label>
+                            <label class="form-radio-label">
+                                <input type="radio" name="transactionType" value="expense" required>
+                                <span>Expense</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="transactionAmount">Amount</label>
+                        <input type="number" class="form-input" id="transactionAmount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grocery Master List Modal -->
+    <div class="modal" id="groceryMasterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Grocery Master List (Admin)</h3>
+                <button class="modal-close" id="closeGroceryMasterBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="list">Master List</button>
+                    <button class="tab-btn" data-tab="add">Add New Item</button>
+                </div>
+                
+                <div class="tab-content active" id="list-tab">
+                    <table class="grocery-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Unit</th>
+                                <th>Price/Unit</th>
+                                <th>Frequency</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groceryMasterTableBody">
+                            <!-- Grocery master items will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tab-content" id="add-tab">
+                    <form id="groceryMasterForm">
+                        <div class="form-group">
+                            <label class="form-label" for="groceryName">Item Name</label>
+                            <input type="text" class="form-input" id="groceryName" placeholder="e.g., Milk, Rice" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="groceryCategory">Category</label>
+                            <select class="form-select" id="groceryCategory" required>
+                                <option value="">Select category</option>
+                                <option value="dairy">Dairy</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                                <option value="grains">Grains</option>
+                                <option value="meat">Meat</option>
+                                <option value="toiletries">Toiletries</option>
+                                <option value="cleaning">Cleaning</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="groceryUnit">Unit</label>
+                            <select class="form-select" id="groceryUnit" required>
+                                <option value="">Select unit</option>
+                                <option value="kg">kg</option>
+                                <option value="g">g</option>
+                                <option value="ltr">ltr</option>
+                                <option value="ml">ml</option>
+                                <option value="piece">piece</option>
+                                <option value="dozen">dozen</option>
+                                <option value="packet">packet</option>
+                                <option value="subscription">subscription</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="groceryPrice">Price per Unit</label>
+                            <input type="number" class="form-input" id="groceryPrice" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="groceryFrequency">Frequency (Optional)</label>
+                            <select class="form-select" id="groceryFrequency">
+                                <option value="">No frequency</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly</option>
+                                <option value="subscription">Subscription</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelGroceryMasterBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Add Item</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Purchase List Modal -->
+    <div class="modal" id="createPurchaseListModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Purchase List</h3>
+                <button class="modal-close" id="closePurchaseListBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="select">Select Items</button>
+                    <button class="tab-btn" data-tab="templates">Quick Templates</button>
+                </div>
+                
+                <div class="tab-content active" id="select-tab">
+                    <div class="purchase-list-container" id="purchaseListContainer">
+                        <!-- Purchase items will be generated by JavaScript -->
+                    </div>
+                    <div class="purchase-total">
+                        Total: $<span id="purchaseTotal">0.00</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelPurchaseListBtn">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="savePurchaseListBtn">Save Purchase List</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="templates-tab">
+                    <div class="template-container" id="templateContainer">
+                        <!-- Template cards will be generated by JavaScript -->
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-secondary" id="newTemplateBtn">Create New Template</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Grocery Item Modal -->
+    <div class="modal" id="editGroceryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Grocery Item</h3>
+                <button class="modal-close" id="closeEditGroceryBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editGroceryForm">
+                    <input type="hidden" id="editGroceryId">
+                    <div class="form-group">
+                        <label class="form-label" for="editGroceryName">Item Name</label>
+                        <input type="text" class="form-input" id="editGroceryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editGroceryCategory">Category</label>
+                        <select class="form-select" id="editGroceryCategory" required>
+                            <option value="dairy">Dairy</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="grains">Grains</option>
+                            <option value="meat">Meat</option>
+                            <option value="toiletries">Toiletries</option>
+                            <option value="cleaning">Cleaning</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editGroceryUnit">Unit</label>
+                        <select class="form-select" id="editGroceryUnit" required>
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="ltr">ltr</option>
+                            <option value="ml">ml</option>
+                            <option value="piece">piece</option>
+                            <option value="dozen">dozen</option>
+                            <option value="packet">packet</option>
+                            <option value="subscription">subscription</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editGroceryPrice">Price per Unit</label>
+                        <input type="number" class="form-input" id="editGroceryPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editGroceryFrequency">Frequency (Optional)</label>
+                        <select class="form-select" id="editGroceryFrequency">
+                            <option value="">No frequency</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                            <option value="subscription">Subscription</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelEditGroceryBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Template Modal -->
+    <div class="modal" id="createTemplateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Template</h3>
+                <button class="modal-close" id="closeCreateTemplateBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createTemplateForm">
+                    <div class="form-group">
+                        <label class="form-label" for="templateName">Template Name</label>
+                        <input type="text" class="form-input" id="templateName" placeholder="e.g., Monthly Essentials" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Items</label>
+                        <div class="purchase-list-container" id="templateItemsContainer">
+                            <!-- Template items will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelCreateTemplateBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Template</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+
+</body>
+<script src="AdminMaven_Temp.js"></script>
+</html>
